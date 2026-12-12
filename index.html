@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AfiyaLife — tabiat sirlari, sog'lom hayot</title>
+  <meta name="description" content="AfiyaLife — premium biologik faol qo'shimchalar (BAD) do'koni. Tabiiy tarkib, sertifikatlangan sifat, tez yetkazib berish." />
+  <meta name="theme-color" content="#7a0a1d" />
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">
+        <img src="assets/logo-mark.png" alt="" />
+        <span class="preloader__shine"></span>
+      </div>
+      <img class="preloader__word" src="assets/logo-word.png" alt="" />
+      <p class="preloader__tale">Bir bor ekan, bir yo'q ekan…</p>
+    </div>
+    <div class="preloader__curtain preloader__curtain--l"></div>
+    <div class="preloader__curtain preloader__curtain--r"></div>
+  </div>
+
+  <!-- magic dust canvas (hero + global sparkles) -->
+  <canvas id="magic" class="magic-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#top" class="brand" aria-label="AfiyaLife bosh sahifa">
+        <img src="assets/logo-mark.png" alt="" class="brand__mark" />
+        <img src="assets/logo-word.png" alt="AfiyaLife" class="brand__word" />
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#story">Hikoya</a>
+        <a href="#featured">Mahsulot</a>
+        <a href="#market">Do'kon</a>
+        <a href="#why">Afzalliklar</a>
+        <a href="#faq">Savollar</a>
+      </nav>
+      <div class="header__actions">
+        <button class="icon-btn cart-btn" id="cartOpen" aria-label="Savatni ochish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <a href="#market" class="btn btn--primary btn--sm magnetic hide-sm">Xarid qilish</a>
+        <button class="burger" id="burger" aria-label="Menyu"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="leaf-shadows" aria-hidden="true">
+        <svg class="leaf-branch leaf-branch--1" viewBox="0 0 400 600"><use href="#branch" /></svg>
+        <svg class="leaf-branch leaf-branch--2" viewBox="0 0 400 600"><use href="#branch" /></svg>
+        <svg class="leaf-branch leaf-branch--3" viewBox="0 0 400 600"><use href="#branch" /></svg>
+      </div>
+      <div class="light-rays" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow reveal"><i class="dot"></i> Premium biologik faol qo'shimchalar</span>
+          <h1 class="hero__title split-words">
+            Tabiat sirlari —<br /><em>sog'lom hayot</em> hikoyasi
+          </h1>
+          <p class="hero__lead reveal" data-delay="300">
+            AfiyaLife — sinovdan o'tgan, sertifikatlangan BAD mahsulotlarining kichik, ammo
+            puxta tanlangan do'koni. Har bir kapsulada — tabiatning eng yaxshisi va sizga bo'lgan g'amxo'rlik.
+          </p>
+          <div class="hero__cta reveal" data-delay="450">
+            <a href="#featured" class="btn btn--primary magnetic">
+              <span>Mahsulotni ko'rish</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#story" class="btn btn--ghost magnetic">
+              <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+              <span>Hikoyamiz</span>
+            </a>
+          </div>
+          <ul class="hero__stats reveal" data-delay="600">
+            <li><b class="counter" data-to="100">0</b><b>%</b><span>tabiiy tarkib</span></li>
+            <li><b class="counter" data-to="24">0</b><b>soat</b><span>ichida yetkazish</span></li>
+            <li><b class="counter" data-to="5">0</b><b>★</b><span>sifat nazorati</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" id="heroStage">
+          <div class="stage__halo"></div>
+          <div class="stage__ring stage__ring--1"><i></i><i></i><i></i></div>
+          <div class="stage__ring stage__ring--2"><i></i><i></i></div>
+          <div class="stage__ring stage__ring--3"></div>
+          <div class="stage__mark parallax" data-depth="18">
+            <img src="assets/logo-mark.png" alt="AfiyaLife belgisi — anor va barg" />
+          </div>
+          <a href="#featured" class="stage__product parallax" data-depth="-28" aria-label="Prostamiks mahsulotiga o'tish">
+            <span class="badge badge--gold">Yangi</span>
+            <img src="assets/product-prostamiks.jpg" alt="Prostamiks for Men — 90 kapsula" />
+            <span class="stage__product-info">
+              <small>Erkaklar salomatligi</small>
+              <b>Prostamiks</b>
+            </span>
+          </a>
+          <div class="stage__chip stage__chip--1 parallax" data-depth="34">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            Sertifikatlangan
+          </div>
+          <div class="stage__chip stage__chip--2 parallax" data-depth="-20">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
+            Tabiiy tarkib
+          </div>
+        </div>
+      </div>
+
+      <a href="#ribbon" class="scroll-hint" aria-label="Pastga">
+        <span>Hikoyani davom ettiring</span>
+        <i></i>
+      </a>
+    </section>
+
+    <!-- ============ RIBBON ============ -->
+    <div class="ribbon" id="ribbon" aria-hidden="true">
+      <div class="ribbon__track">
+        <span>Tabiiy tarkib</span><i>✦</i><span>Sertifikatlangan sifat</span><i>✦</i><span>Tez yetkazib berish</span><i>✦</i><span>Maxfiy qadoqlash</span><i>✦</i><span>Mutaxassis maslahati</span><i>✦</i>
+        <span>Tabiiy tarkib</span><i>✦</i><span>Sertifikatlangan sifat</span><i>✦</i><span>Tez yetkazib berish</span><i>✦</i><span>Maxfiy qadoqlash</span><i>✦</i><span>Mutaxassis maslahati</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ STORY (fairy tale) ============ -->
+    <section class="story" id="story">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="moon" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <span class="eyebrow eyebrow--light"><i class="dot"></i> Ertak boshlanadi</span>
+          <h2 class="split-words">Bir anor daraxtining <em>sehrli hikoyasi</em></h2>
+        </header>
+
+        <div class="tale">
+          <svg class="tale__thread" viewBox="0 0 20 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path id="thread" d="M10 0 C 18 120, 2 240, 10 360 S 18 600, 10 720 S 2 900, 10 1000" />
+          </svg>
+
+          <article class="chapter reveal">
+            <div class="chapter__num">I</div>
+            <div class="chapter__art">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M60 110V62"/><path d="M60 80c-14 0-24-8-26-20 12-2 22 4 26 14"/><path d="M60 72c12 0 22-8 24-20-12-2-21 4-24 14"/>
+                <circle cx="60" cy="38" r="20"/><path d="M52 18l4 6 4-8 4 8 4-6"/><circle cx="54" cy="38" r="2.4" fill="currentColor"/><circle cx="64" cy="34" r="2.4" fill="currentColor"/><circle cx="62" cy="44" r="2.4" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="chapter__body">
+              <h3>Qadimiy bog'</h3>
+              <p>Qadim zamonda, quyosh nuri eng uzoq to'xtaydigan vohada bir anor daraxti o'sgan ekan. Uning har bir doni salomatlik, har bir bargi esa uzoq umr ramzi bo'lgan.</p>
+            </div>
+          </article>
+
+          <article class="chapter chapter--right reveal">
+            <div class="chapter__num">II</div>
+            <div class="chapter__art">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+                <path d="M24 92c10-4 20-4 30 2l14 8c4 2 8 0 8-4"/><path d="M96 92c-10-4-20-4-30 2"/>
+                <path d="M60 70c-16 0-26-14-22-36 20 0 30 14 22 36Z"/><path d="M60 70c4-12 2-24-12-32"/>
+                <circle cx="88" cy="30" r="2" fill="currentColor"/><circle cx="30" cy="22" r="1.6" fill="currentColor"/><circle cx="96" cy="54" r="1.4" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="chapter__body">
+              <h3>Donishmand qo'llar</h3>
+              <p>Tabiblar bu sirni avloddan-avlodga asrab kelishdi. Bugun biz o'sha an'anani zamonaviy laboratoriya aniqligi bilan uyg'unlashtirib, har bir tarkibni sinchkovlik bilan tanlaymiz.</p>
+            </div>
+          </article>
+
+          <article class="chapter reveal">
+            <div class="chapter__num">III</div>
+            <div class="chapter__art">
+              <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4">
+                <rect x="34" y="40" width="52" height="24" rx="12" transform="rotate(-35 60 52)"/><path d="M53 63 67 41" />
+                <path d="M60 18 28 30v22c0 20 14 36 32 42 18-6 32-22 32-42V30L60 18Z" stroke-dasharray="3 4"/>
+                <path d="M92 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="chapter__body">
+              <h3>AfiyaLife tug'ildi</h3>
+              <p>Shunday qilib, ertak hayotga aylandi: AfiyaLife — sizning kundalik g'amxo'rligingiz uchun premium qo'shimchalar uyi. Endi bu hikoyaning qahramoni — siz.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED PRODUCT ============ -->
+    <section class="featured" id="featured">
+      <div class="container featured__grid">
+        <div class="featured__visual reveal">
+          <div class="portal" id="portal">
+            <div class="portal__glow"></div>
+            <div class="portal__frame">
+              <img src="assets/product-prostamiks.jpg" alt="Prostamiks for Men — Men's Health Blend, 90 kapsula, 500 mg" />
+              <span class="portal__shine"></span>
+            </div>
+            <span class="capsule capsule--1"></span>
+            <span class="capsule capsule--2"></span>
+            <span class="capsule capsule--3"></span>
+            <span class="seed seed--1"></span><span class="seed seed--2"></span><span class="seed seed--3"></span><span class="seed seed--4"></span>
+          </div>
+          <div class="featured__badges">
+            <span class="pill">90 kapsula</span>
+            <span class="pill">500 mg</span>
+            <span class="pill pill--wine">18+</span>
+          </div>
+        </div>
+
+        <div class="featured__info">
+          <span class="eyebrow reveal"><i class="dot"></i> 1-mahsulot · Erkaklar salomatligi</span>
+          <h2 class="featured__title split-words">Prostamiks <em>for Men</em></h2>
+          <p class="featured__sub reveal">Men's Health Blend — erkaklar salomatligini qo'llab-quvvatlash uchun mo'ljallangan kompleks parhez qo'shimchasi. Kuch, faollik va o'ziga ishonch — har kuni.</p>
+
+          <ul class="benefits">
+            <li class="reveal" data-delay="100">
+              <span class="benefits__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>
+              <div><b>Energiya va faollik</b><small>Kundalik tetiklik va chidamlilikni qo'llab-quvvatlaydi</small></div>
+            </li>
+            <li class="reveal" data-delay="200">
+              <span class="benefits__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg></span>
+              <div><b>Erkaklar salomatligi</b><small>Prostata faoliyati va gormonal muvozanat uchun kompleks</small></div>
+            </li>
+            <li class="reveal" data-delay="300">
+              <span class="benefits__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg></span>
+              <div><b>Tabiiy komponentlar</b><small>O'simlik ekstraktlari, vitaminlar va minerallar</small></div>
+            </li>
+          </ul>
+
+          <div class="buybox reveal" data-delay="350">
+            <div class="buybox__price">
+              <small>Narxi</small>
+              <b id="featuredPrice">—</b>
+              <s id="featuredOld"></s>
+            </div>
+            <div class="qty" data-qty>
+              <button type="button" data-qty-minus aria-label="Kamaytirish">−</button>
+              <input type="number" value="1" min="1" max="20" aria-label="Miqdor" data-qty-input />
+              <button type="button" data-qty-plus aria-label="Ko'paytirish">+</button>
+            </div>
+            <button class="btn btn--primary btn--wide magnetic" id="featuredAdd" data-id="prostamiks">
+              <span>Savatga qo'shish</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+            </button>
+          </div>
+          <p class="note reveal">Kuniga 1–2 kapsula, ovqat vaqtida. Qo'llashdan oldin mutaxassis bilan maslahatlashing. Dori vositasi emas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARKETPLACE ============ -->
+    <section class="market" id="market">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="dot"></i> Kichik, ammo saralangan do'kon</span>
+          <h2 class="split-words">Sog'liq uchun <em>sehrli javon</em></h2>
+          <p>Har bir mahsulot qat'iy tanlovdan o'tadi. Kolleksiya sekin, lekin ishonchli to'ldirilmoqda.</p>
+        </header>
+
+        <div class="filters reveal" id="filters" role="tablist">
+          <button class="filter is-active" data-filter="all">Barchasi</button>
+          <button class="filter" data-filter="men">Erkaklar</button>
+          <button class="filter" data-filter="women">Ayollar</button>
+          <button class="filter" data-filter="immunity">Immunitet</button>
+          <button class="filter" data-filter="vitamins">Vitaminlar</button>
+          <button class="filter" data-filter="beauty">Go'zallik</button>
+          <span class="filter__ink" id="filterInk"></span>
+        </div>
+
+        <div class="grid" id="productGrid"><!-- JS renders products --></div>
+      </div>
+    </section>
+
+    <!-- ============ WHY ============ -->
+    <section class="why" id="why">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow"><i class="dot"></i> Nega AfiyaLife</span>
+          <h2 class="split-words">G'amxo'rlik — <em>har bir tafsilotda</em></h2>
+        </header>
+        <div class="why__grid">
+          <article class="why-card reveal" data-delay="0">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>Sertifikatlangan</h3>
+            <p>Barcha mahsulotlar sifat sertifikatlari va hujjatlar bilan ta'minlangan.</p>
+          </article>
+          <article class="why-card reveal" data-delay="120">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg></span>
+            <h3>Tabiiy tarkib</h3>
+            <p>O'simlik ekstraktlari va toza komponentlar — ortiqcha hech narsa yo'q.</p>
+          </article>
+          <article class="why-card reveal" data-delay="240">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+            <h3>Tez yetkazish</h3>
+            <p>Toshkent bo'ylab 24 soat ichida, viloyatlarga 2–4 kun ichida.</p>
+          </article>
+          <article class="why-card reveal" data-delay="360">
+            <span class="why-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <h3>Maxfiy qadoqlash</h3>
+            <p>Buyurtmangiz neytral, chiroyli qutida — faqat siz uchun.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STEPS ============ -->
+    <section class="steps" id="steps">
+      <div class="container steps__inner">
+        <div class="steps__head reveal">
+          <span class="eyebrow eyebrow--light"><i class="dot"></i> Uch qadam</span>
+          <h2>Buyurtma — <em>ertakdek oson</em></h2>
+        </div>
+        <ol class="steps__list">
+          <li class="reveal" data-delay="0"><span>01</span><b>Tanlang</b><p>Do'kondan o'zingizga mos mahsulotni savatga qo'shing.</p></li>
+          <li class="reveal" data-delay="150"><span>02</span><b>Rasmiylashtiring</b><p>Ism va telefon raqamingizni qoldiring — menejer bog'lanadi.</p></li>
+          <li class="reveal" data-delay="300"><span>03</span><b>Qabul qiling</b><p>Buyurtmani eshigingiz oldida, maxfiy qadoqda oling.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container faq__grid">
+        <header class="section-head section-head--left reveal">
+          <span class="eyebrow"><i class="dot"></i> Savol-javob</span>
+          <h2 class="split-words">Ko'p beriladigan <em>savollar</em></h2>
+          <p>Javob topa olmadingizmi? Bizga yozing — mutaxassisimiz yordam beradi.</p>
+          <a href="#contact" class="btn btn--ghost magnetic"><span>Savol berish</span></a>
+        </header>
+        <div class="accordion">
+          <details class="reveal" open>
+            <summary>BAD nima va u dori vositasimi?</summary>
+            <p>Biologik faol qo'shimchalar (BAD) — ratsionni vitaminlar, minerallar va o'simlik moddalari bilan boyituvchi mahsulotlar. Ular dori vositasi emas va kasalliklarni davolash uchun mo'ljallanmagan.</p>
+          </details>
+          <details class="reveal">
+            <summary>Mahsulotlar sertifikatlanganmi?</summary>
+            <p>Ha. Do'konimizdagi har bir mahsulot tegishli sifat hujjatlari bilan ta'minlangan. Talab qilsangiz, nusxasini yuboramiz.</p>
+          </details>
+          <details class="reveal">
+            <summary>Yetkazib berish qancha vaqt oladi?</summary>
+            <p>Toshkent shahri bo'ylab — 24 soat ichida. Viloyatlarga — 2–4 ish kuni. Qadoqlash har doim maxfiy.</p>
+          </details>
+          <details class="reveal">
+            <summary>To'lovni qanday amalga oshiraman?</summary>
+            <p>Mahsulotni qabul qilganingizda naqd yoki karta orqali to'lashingiz mumkin. Onlayn to'lov tez orada qo'shiladi.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="cta__card reveal">
+          <div class="cta__deco" aria-hidden="true">
+            <img src="assets/logo-mark-cream.png" alt="" />
+          </div>
+          <div class="cta__text">
+            <span class="eyebrow eyebrow--light"><i class="dot"></i> Hikoyangizni boshlang</span>
+            <h2>Sog'lom hayot sari <em>birinchi qadam</em></h2>
+            <p>Raqamingizni qoldiring — mutaxassisimiz siz bilan bog'lanib, mos mahsulotni tanlashda yordam beradi.</p>
+          </div>
+          <form class="cta__form" id="leadForm" novalidate>
+            <label class="field">
+              <span>Ismingiz</span>
+              <input type="text" name="name" placeholder="Masalan, Aziz" required autocomplete="name" />
+            </label>
+            <label class="field">
+              <span>Telefon raqam</span>
+              <input type="tel" name="phone" placeholder="+998 __ ___ __ __" required autocomplete="tel" inputmode="tel" />
+            </label>
+            <button type="submit" class="btn btn--cream btn--wide magnetic"><span>Qo'ng'iroq kuting</span></button>
+            <small class="cta__hint">Ma'lumotlaringiz uchinchi shaxslarga berilmaydi.</small>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="assets/logo-mark-cream.png" alt="" class="footer__mark" />
+        <img src="assets/logo-word-cream.png" alt="AfiyaLife" class="footer__word" />
+        <p>Tabiat sirlari — sog'lom hayot uchun.</p>
+      </div>
+      <div>
+        <h4>Do'kon</h4>
+        <a href="#featured">Prostamiks</a>
+        <a href="#market">Barcha mahsulotlar</a>
+        <a href="#why">Afzalliklar</a>
+      </div>
+      <div>
+        <h4>Yordam</h4>
+        <a href="#faq">Savol-javob</a>
+        <a href="#contact">Bog'lanish</a>
+        <a href="#steps">Yetkazib berish</a>
+      </div>
+      <div>
+        <h4>Aloqa</h4>
+        <a href="tel:+998000000000">+998 (00) 000-00-00</a>
+        <a href="#" aria-label="Telegram">Telegram</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <small>© <span id="year"></span> AfiyaLife. Barcha huquqlar himoyalangan.</small>
+      <small>Biologik faol qo'shimcha. Dori vositasi emas. Qo'llashdan oldin mutaxassis bilan maslahatlashing.</small>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Savat" aria-hidden="true">
+    <header class="drawer__head">
+      <h3>Savatingiz</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Yopish">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="drawer__body" id="cartItems"></div>
+    <footer class="drawer__foot">
+      <div class="drawer__total"><span>Jami</span><b id="cartTotal">0 so'm</b></div>
+      <a href="#contact" class="btn btn--primary btn--wide" id="checkoutBtn"><span>Buyurtma berish</span></a>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- shared SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="branch" viewBox="0 0 400 600">
+      <path d="M200 600 C 190 480, 210 360, 180 240 S 150 80, 170 0" stroke="currentColor" stroke-width="6" fill="none"/>
+      <path d="M195 520c-60-10-110-50-120-110 60 0 110 40 120 110Z"/>
+      <path d="M200 450c60-14 110-56 118-116-60 2-108 44-118 116Z"/>
+      <path d="M188 360c-56-14-100-56-104-114 56 4 100 46 104 114Z"/>
+      <path d="M190 290c58-12 104-52 112-108-58 2-104 42-112 108Z"/>
+      <path d="M176 200c-50-16-86-56-86-108 50 6 86 46 86 108Z"/>
+      <path d="M172 130c48-12 82-46 90-92-48 2-84 38-90 92Z"/>
+    </symbol>
+  </svg>
+
+  <script src="js/main.js?v=10"></script>
+</body>
+</html>
