@@ -12,7 +12,7 @@
   /* ---------------------------------------------------------
      PRODUCTS — yangi mahsulot qo'shish uchun shu ro'yxatga
      obyekt qo'shing. soon: true — "Tez kunda" kartochkasi.
-     price — so'mda (NARXNI O'ZINGIZNIKIGA ALMASHTIRING).
+     Narx saytda ko'rsatilmaydi — operator qo'ng'iroq qilib aytadi.
      --------------------------------------------------------- */
   const PRODUCTS = [
     {
@@ -21,8 +21,6 @@
       cat: "men",
       catLabel: "Erkaklar salomatligi",
       meta: "90 kapsula · 500 mg",
-      price: 299000,
-      oldPrice: 349000,
       img: "assets/product-prostamiks.jpg",
       link: "#featured",
     },
@@ -33,7 +31,6 @@
     { id: "s5", soon: true, title: "Omega-3 Premium", cat: "vitamins", catLabel: "Vitaminlar" },
   ];
 
-  const fmt = (n) => n.toLocaleString("ru-RU").replace(/,/g, " ") + " so'm";
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
 
   /* ---------------------------------------------------------
@@ -398,7 +395,7 @@
             <a class="card__title" href="${p.link}">${p.title}</a>
             <span class="card__meta">${p.meta}</span>
             <div class="card__row">
-              <span class="card__price">${fmt(p.price)}</span>
+              <a class="card__price" href="#contact">Narxi — so'rov bo'yicha</a>
               <a class="card__link" href="${p.link}">Batafsil</a>
             </div>
           </div>
@@ -447,9 +444,6 @@
   /* ---------------------------------------------------------
      FEATURED — price + qty
      --------------------------------------------------------- */
-  const featured = byId("prostamiks");
-  $("#featuredPrice").textContent = fmt(featured.price);
-  if (featured.oldPrice) $("#featuredOld").textContent = fmt(featured.oldPrice);
 
   function bindQty(wrap, onChange) {
     const input = $("[data-qty-input]", wrap);
@@ -476,15 +470,12 @@
 
   const cartCount = $("#cartCount");
   const cartItems = $("#cartItems");
-  const cartTotal = $("#cartTotal");
 
   function renderCart() {
     const ids = Object.keys(cart).filter((id) => byId(id) && cart[id] > 0);
     const count = ids.reduce((s, id) => s + cart[id], 0);
-    const total = ids.reduce((s, id) => s + cart[id] * byId(id).price, 0);
     cartCount.textContent = count;
     cartCount.classList.toggle("has-items", count > 0);
-    cartTotal.textContent = fmt(total);
     $("#checkoutBtn").toggleAttribute("aria-disabled", count === 0);
 
     if (!ids.length) {
@@ -503,7 +494,7 @@
           <img src="${p.img}" alt="" />
           <div>
             <b>${p.title}</b>
-            <small>${fmt(p.price)}</small>
+            <small>${p.meta}</small>
             <div class="qty" data-qty>
               <button type="button" data-qty-minus aria-label="Kamaytirish">−</button>
               <input type="number" value="${cart[id]}" min="1" max="20" aria-label="Miqdor" data-qty-input />
@@ -524,7 +515,6 @@
     const ids = Object.keys(cart).filter((id) => byId(id) && cart[id] > 0);
     const count = ids.reduce((s, id) => s + cart[id], 0);
     cartCount.textContent = count;
-    cartTotal.textContent = fmt(ids.reduce((s, id) => s + cart[id] * byId(id).price, 0));
   }
   cartItems.addEventListener("click", (e) => {
     const r = e.target.closest("[data-remove]");
@@ -596,32 +586,136 @@
   /* ---------------------------------------------------------
      LEAD FORM
      --------------------------------------------------------- */
+  /* Lead API. Yuboriladigan JSON:
+     { name: "Ali", phone: "+998901234567", age: 27 (1–120), problem: "..." (≤3000) }
+     Productionga o'tganda manzilni almashtiring. */
+  const LEAD_API_URL = "https://staging.calora.uz/api/leads/consultation";
+
+  async function sendLead(payload) {
+    if (!LEAD_API_URL) {
+      console.info("[AfiyaLife] API hali ulanmagan. Lead:", payload);
+      await new Promise((r) => setTimeout(r, 700));
+      return;
+    }
+    const res = await fetch(LEAD_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      throw new Error(`HTTP ${res.status} ${body.slice(0, 300)}`);
+    }
+  }
+
   const form = $("#leadForm");
-  const phone = form.elements.phone;
-  phone.addEventListener("input", () => {
-    let d = phone.value.replace(/\D/g, "");
-    if (!d.startsWith("998")) d = "998" + d.replace(/^9?9?8?/, "");
-    d = d.slice(0, 12);
+  const formBody = $(".form-body", form);
+  const success = $(".form-success", form);
+  const { name: nameInput, phone, age: ageInput, problemText } = form.elements;
+  const chips = $$(".chip", form);
+  const otherChip = $("[data-other]", form);
+  const fieldBox = (key) => $(`[data-field="${key}"]`, form);
+  const setError = (key, on) => fieldBox(key).classList.toggle("has-error", on);
+
+  // problem chips — tap to toggle, "Boshqa" opens a text box
+  chips.forEach((chip) => chip.addEventListener("click", () => {
+    const on = chip.getAttribute("aria-pressed") !== "true";
+    chip.setAttribute("aria-pressed", on);
+    if (chip === otherChip) {
+      problemText.hidden = !on;
+      if (on) problemText.focus();
+    }
+    setError("problem", false);
+  }));
+  problemText.addEventListener("input", () => setError("problem", false));
+
+  // phone mask: +998 90 123 45 67
+  const formatPhone = () => {
+    const raw = phone.value.replace(/\D/g, "");
+    const local = raw.startsWith("998") ? raw.slice(3) : raw;
+    const d = ("998" + local).slice(0, 12);
     const p = [d.slice(0, 3), d.slice(3, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)].filter(Boolean);
-    phone.value = "+" + p.join(" ");
+    phone.value = "+" + p.join(" ") + (d.length === 3 ? " " : "");
+  };
+  phone.addEventListener("input", () => { formatPhone(); setError("phone", false); });
+  phone.addEventListener("focus", () => {
+    if (!phone.value.trim()) phone.value = "+998 ";
+    requestAnimationFrame(() => phone.setSelectionRange(phone.value.length, phone.value.length));
   });
-  form.addEventListener("submit", (e) => {
+
+  ageInput.addEventListener("input", () => {
+    ageInput.value = ageInput.value.replace(/\D/g, "").slice(0, 2);
+    setError("age", false);
+  });
+  nameInput.addEventListener("input", () => setError("name", false));
+
+  // Enter moves to the next field instead of submitting early
+  [nameInput, ageInput].forEach((el, i, arr) => el.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
     e.preventDefault();
-    const name = form.elements.name;
-    const okName = name.value.trim().length >= 2;
-    const okPhone = phone.value.replace(/\D/g, "").length === 12;
-    name.classList.toggle("is-invalid", !okName);
-    phone.classList.toggle("is-invalid", !okPhone);
-    if (!okName || !okPhone) { toast("Iltimos, ism va telefon raqamni to'g'ri kiriting"); return; }
+    (arr[i + 1] || phone).focus();
+  }));
 
-    // TODO: shu yerda buyurtmani backend / Telegram botga yuboring
-    const order = { name: name.value.trim(), phone: phone.value, cart: { ...cart } };
-    console.info("AfiyaLife lead:", order);
+  function collect() {
+    const picked = chips.filter((c) => c !== otherChip && c.getAttribute("aria-pressed") === "true").map((c) => c.dataset.value);
+    const other = otherChip.getAttribute("aria-pressed") === "true" ? problemText.value.trim() : "";
+    if (other) picked.push(other);
+    return {
+      name: nameInput.value.trim(),
+      phone: "+" + phone.value.replace(/\D/g, ""),
+      age: parseInt(ageInput.value, 10),
+      problem: picked.join(", ").slice(0, 3000),
+    };
+  }
 
-    const r = form.querySelector("button").getBoundingClientRect();
-    window.__afiyaSparkBurst && window.__afiyaSparkBurst(r.left + r.width / 2, r.top + r.height / 2);
-    toast(`Rahmat, ${order.name}! Tez orada bog'lanamiz`);
+  function validate(d) {
+    const errors = {
+      problem: !d.problem,
+      name: d.name.length < 2,
+      age: !(d.age >= 18 && d.age <= 99),
+      phone: !/^\+998\d{9}$/.test(d.phone),
+    };
+    Object.entries(errors).forEach(([k, v]) => setError(k, v));
+    const first = Object.keys(errors).find((k) => errors[k]);
+    if (first) {
+      const box = fieldBox(first);
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
+      const input = $("input, textarea:not([hidden]), .chip", box);
+      input && input.focus({ preventScroll: true });
+    }
+    return !first;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.classList.contains("is-sending")) return;
+    const data = collect();
+    if (!validate(data)) { toast("Iltimos, belgilangan maydonlarni to'ldiring"); return; }
+
+    form.classList.add("is-sending");
+    try {
+      await sendLead(data);
+      const r = $("#leadSubmit").getBoundingClientRect();
+      window.__afiyaSparkBurst && window.__afiyaSparkBurst(r.left + r.width / 2, r.top + r.height / 2);
+      $("[data-success-name]", form).textContent = data.name;
+      $("[data-success-phone]", form).textContent = phone.value;
+      formBody.hidden = true;
+      success.hidden = false;
+    } catch (err) {
+      console.error("[AfiyaLife] lead yuborilmadi:", err);
+      toast("Yuborib bo'lmadi. Qayta urinib ko'ring yoki qo'ng'iroq qiling");
+    } finally {
+      form.classList.remove("is-sending");
+    }
+  });
+
+  $("[data-reset]", form).addEventListener("click", () => {
     form.reset();
+    chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+    problemText.hidden = true;
+    phone.value = "+998 ";
+    success.hidden = true;
+    formBody.hidden = false;
   });
 
   /* ---------------------------------------------------------
