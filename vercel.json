@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/lead",
+      "destination": "https://staging.calora.uz/api/leads/consultation"
+    }
+  ]
+}
