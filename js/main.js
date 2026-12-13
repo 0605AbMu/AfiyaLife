@@ -588,13 +588,9 @@
      --------------------------------------------------------- */
   /* Lead API. Yuboriladigan JSON:
      { name: "Ali", phone: "+998901234567", age: 27 (1–120), problem: "..." (≤3000) }
-     Saytda so'rov o'zimizning /api/lead manzilimizga ketadi, Vercel uni
-     server tomonda backendga uzatadi (vercel.json → rewrites), shuning
-     uchun CORS kerak bo'lmaydi. Lokal serverda esa to'g'ridan-to'g'ri.
-     Productionga o'tganda manzilni vercel.json va shu yerda almashtiring. */
-  const LEAD_API_DIRECT = "https://staging.calora.uz/api/leads/consultation";
-  const isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
-  const LEAD_API_URL = isLocal ? LEAD_API_DIRECT : "/api/lead";
+     So'rov to'g'ridan-to'g'ri backend API'ga ketadi.
+     Productionga o'tganda manzilni almashtiring. */
+  const LEAD_API_URL = "https://staging.calora.uz/api/leads/consultation";
 
   async function sendLead(payload) {
     if (!LEAD_API_URL) {
