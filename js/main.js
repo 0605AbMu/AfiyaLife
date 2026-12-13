@@ -603,10 +603,13 @@
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      throw new Error(`HTTP ${res.status} ${body.slice(0, 300)}`);
-    }
+    const body = await res.text().catch(() => "");
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${body.slice(0, 300)}`);
+    // Backend Wrapper javobi: muvaffaqiyatsiz bo'lsa bayroq false keladi
+    try {
+      const j = JSON.parse(body);
+      if (j && (j.isSuccess === false || j.success === false)) throw new Error("API: " + body.slice(0, 300));
+    } catch (e) { if (e.message.startsWith("API:")) throw e; }
   }
 
   const form = $("#leadForm");
@@ -662,7 +665,7 @@
     const other = otherChip.getAttribute("aria-pressed") === "true" ? problemText.value.trim() : "";
     if (other) picked.push(other);
     return {
-      name: nameInput.value.trim(),
+      name: nameInput.value.trim().slice(0, 100),
       phone: "+" + phone.value.replace(/\D/g, ""),
       age: parseInt(ageInput.value, 10),
       problem: picked.join(", ").slice(0, 3000),
